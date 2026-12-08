@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05060d">
+<meta name="color-scheme" content="dark">
+<style>
+/* GPU layers for the stereo canvas and both eye containers, applied before style.css loads */
+canvas#vr,.eye{transform:translateZ(0);backface-visibility:hidden}
+</style>
+<title>AstraVR 5.0</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="vr"></canvas>
+<div class="eye" id="eyeL"></div>
+<div class="eye" id="eyeR"></div>
+
+<div id="hud">
+  <svg class="ring" id="ringL" viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="18"/><circle class="fg" cx="32" cy="32" r="18"/><circle class="dot" cx="32" cy="32" r="2.6"/></svg>
+  <svg class="ring" id="ringR" viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="18"/><circle class="fg" cx="32" cy="32" r="18"/><circle class="dot" cx="32" cy="32" r="2.6"/></svg>
+</div>
+<div id="mode">✋ Mãos</div>
+<div class="hstat off" id="hstatL">Câmera: desligada</div>
+<div class="hstat off" id="hstatR">Câmera: desligada</div>
+<div id="camnote"></div>
+<div id="toast"></div>
+<button id="recall">⟰ Trazer menu</button>
+
+<div id="rotate"><div class="ico">📱</div><div>Gire o celular para o modo paisagem</div><div style="font-size:14px;opacity:.6;font-weight:500">Os dois olhos precisam ficar lado a lado.</div></div>
+
+<div id="start">
+  <svg class="logo" viewBox="0 0 120 120">
+    <defs>
+      <radialGradient id="g1" cx="40%" cy="35%">
+        <stop offset="0" stop-color="#e6fbff"/>
+        <stop offset=".35" stop-color="#4dd0ff"/>
+        <stop offset="1" stop-color="#3b1d8f"/>
+      </radialGradient>
+    </defs>
+    <circle cx="60" cy="60" r="50" fill="url(#g1)"/>
+    <ellipse cx="60" cy="60" rx="58" ry="20" fill="none" stroke="#b26bff" stroke-width="3" opacity=".85" transform="rotate(-18 60 60)"/>
+  </svg>
+  <h1>Astra VR 5.0</h1>
+  <p class="sub">Seu espaço, controlado pelas mãos.</p>
+  <button class="bigbtn" id="btnCam">Ativar câmera e mãos</button>
+  <div class="msg" id="okbox"></div>
+  <input id="ytkey" placeholder="Chave da API do YouTube (opcional)" autocomplete="off" style="width:min(86vw,420px);padding:14px 20px;border-radius:999px;border:1px solid #445;background:#11131c;color:#fff;font-size:15px;user-select:text;-webkit-user-select:text;touch-action:auto">
+  <button class="bigbtn" id="enter">Entrar no VR</button>
+  <p class="note">Ative a câmera e depois entre no VR.</p>
+  <button id="btnZip" style="margin-top:6px;background:none;border:0;color:#8ff0ff;font-size:13px;font-weight:700;letter-spacing:.5px;cursor:pointer;text-decoration:underline">BAIXAR ASTRA-VR.ZIP</button>
+</div>
+<script src="libs/three.min.js"></script>
+<script src="libs/CSS3DRenderer.js"></script>
+<script src="vr-engine.js"></script>
+<script src="hand-tracking.js"></script>
+<script src="ui-youtube.js"></script>
+</body>
+</html>

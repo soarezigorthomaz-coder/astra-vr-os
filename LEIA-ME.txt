@@ -1,0 +1,9 @@
+FALTA UM ARQUIVO: mediapipe/hand_landmarker.task
+
+Baixe este arquivo (modelo oficial do MediaPipe Hand Landmarker, ~7 MB) e
+salve-o exatamente nesta pasta com o nome hand_landmarker.task:
+
+https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+
+Sem ele o app funciona (YouTube, janelas, dock, gaze), mas o rastreamento
+de mãos mostra "Mãos: Falta mediapipe/hand_landmarker.task".
